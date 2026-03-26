@@ -4,13 +4,22 @@ import './Navbar.css';
 
 function Navbar() {
   const [notifications, setNotifications] = useState(0);
+  const [cartCount, setCartCount] = useState(0);
 
-  useEffect(() => {
-    const unsub = eventBus.on('game:joined', () => {
-      setNotifications(prev => prev + 1);
-    });
-    return () => unsub();
-  }, []);
+    useEffect(() => {
+        const unsubLobby = eventBus.on('game:joined', () => {
+          setNotifications(prev => prev + 1);
+        });
+
+        const unsubCart = eventBus.on('cart:updated', (data) => {
+          setCartCount(data.count); 
+        });
+
+        return () => {
+          if (unsubLobby) unsubLobby();
+          if (unsubCart) unsubCart();
+        };
+      }, []);
 
   return (
     <nav className="navbar">
@@ -21,12 +30,21 @@ function Navbar() {
 
       <div className="navbar-menu">
         <button className="nav-button">Lobby</button>
-        <button className="nav-button">Scores</button>
+        <button className="nav-button">Boutique</button>
       </div>
 
       <div className="navbar-user">
         <span className="username">Joueur_42</span>
+
+        {/* Icone Panier */}
+        <button className="nav-button cart-btn">
+          🛒
+          {cartCount > 0 && <span className="badge cart-badge">{cartCount}</span>}
+        </button>
+
+        {/* Icone Notifications */}
         <button className="nav-button notification-btn">
+          🔔
           {notifications > 0 && <span className="badge">{notifications}</span>}
         </button>
       </div>

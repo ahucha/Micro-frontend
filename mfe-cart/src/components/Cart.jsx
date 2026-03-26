@@ -7,32 +7,17 @@ function Cart() {
 
   useEffect(() => {
     const unsubscribe = eventBus.on('cart:add', (product) => {
-      console.log("[Cart] Nouveau produit reçu :", product);
-      
-      const newItem = { 
-        ...product, 
-        cartId: Date.now() 
-      };
-      
-      setItems(prev => [...prev, newItem]);
+      setItems(prev => [...prev, { ...product, cartId: Date.now() }]);
     });
-
-    return () => {
-      if (unsubscribe) unsubscribe();
-    };
+    return () => unsubscribe();
   }, []);
 
   useEffect(() => {
-      const total = items.reduce((acc, item) => acc + item.price, 0);
-      const count = items.length;
-
-      eventBus.emit('cart:updated', { 
-        count, 
-        total 
-      });
-
-      console.log(`[EventBus] cart:updated - Items: ${count}, Total: ${total}€`);
-    }, [items]);
+    eventBus.emit('cart:updated', {
+      count: items.length,
+      total: items.reduce((sum, item) => sum + item.price, 0),
+    });
+  }, [items]);
 
   const handleRemove = (cartId) => {
     setItems(prev => prev.filter(item => item.cartId !== cartId));
