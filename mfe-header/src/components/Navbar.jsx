@@ -6,14 +6,10 @@ function Navbar() {
   const [notifications, setNotifications] = useState(0);
 
   useEffect(() => {
-    const unsubscribe = eventBus.on('game:joined', (data) => {
-      console.log("[EventBus] game:joined reçu dans le Header :", data);
+    const unsub = eventBus.on('game:joined', () => {
       setNotifications(prev => prev + 1);
     });
-
-    return () => {
-      if (unsubscribe) unsubscribe();
-    };
+    return () => unsub();
   }, []);
 
   return (
@@ -31,7 +27,7 @@ function Navbar() {
       <div className="navbar-user">
         <span className="username">Joueur_42</span>
         <button className="nav-button notification-btn">
-          🔔 {notifications > 0 && <span className="badge">{notifications}</span>}
+          {notifications > 0 && <span className="badge">{notifications}</span>}
         </button>
       </div>
     </nav>

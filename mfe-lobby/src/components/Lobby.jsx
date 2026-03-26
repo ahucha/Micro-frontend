@@ -11,12 +11,8 @@ const GAMES = [
 
 function GameCard({ game }) {
   const handleJoinGame = () => {
-    eventBus.emit('game:joined', { 
-      id: game.id, 
-      name: game.name 
-    });
-
-    console.log("Événement envoyé !");
+    eventBus.emit('game:joined', { gameId: game.id, gameName: game.name });
+    alert(`Vous avez rejoint : ${game.name}`);
   };
 
   return (
@@ -51,6 +47,9 @@ function Lobby() {
         ))}
       </div>
 
+      <div className="lobby-hint">
+        <p>Cliquez sur "Rejoindre" pour envoyer un evenement au Header !</p>
+      </div>
     </div>
   );
 }
