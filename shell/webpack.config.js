@@ -38,17 +38,20 @@ module.exports = {
   },
   resolve: {
     extensions: ['.js', '.jsx'],
+    alias: {
+      shared: path.resolve(__dirname, '../shared'),
+    },
   },
   plugins: [
     new ModuleFederationPlugin({
       name: 'shell',
       remotes: {
-        // TODO: Déclarer le header distant
         mfeHeader: 'mfeHeader@http://localhost:3001/remoteEntry.js',
+        mfeLobby: 'mfeLobby@http://localhost:3002/remoteEntry.js',
       },
       shared: {
-        react: { singleton: true, eager: true },
-        'react-dom': { singleton: true, eager: true }
+        react: { singleton: true, requiredVersion: '^18.2.0' },
+        'react-dom': { singleton: true, requiredVersion: '^18.2.0' },
       },
     }),
     new HtmlWebpackPlugin({

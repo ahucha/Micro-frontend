@@ -1,7 +1,21 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
+import eventBus from 'shared/eventBus';
 import './Navbar.css';
 
-function Navbar({ notifications = 0 }) {
+function Navbar() {
+  const [notifications, setNotifications] = useState(0);
+
+  useEffect(() => {
+    const unsubscribe = eventBus.on('game:joined', (data) => {
+      console.log("[EventBus] game:joined reçu dans le Header :", data);
+      setNotifications(prev => prev + 1);
+    });
+
+    return () => {
+      if (unsubscribe) unsubscribe();
+    };
+  }, []);
+
   return (
     <nav className="navbar">
       <div className="navbar-brand">
@@ -17,7 +31,7 @@ function Navbar({ notifications = 0 }) {
       <div className="navbar-user">
         <span className="username">Joueur_42</span>
         <button className="nav-button notification-btn">
-          {notifications > 0 && <span className="badge">{notifications}</span>}
+          🔔 {notifications > 0 && <span className="badge">{notifications}</span>}
         </button>
       </div>
     </nav>
